@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แนะนำตัว | ชื่อของคุณ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Noto+Serif+Thai:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef3f0;
+      --paper: #ffffff;
+      --ink: #1f2a24;
+      --muted: #56645c;
+      --line: #d5e0d9;
+      --accent: #2f6b4f;
+      --accent-soft: #e4efe8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "IBM Plex Sans Thai", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      font-size: 17px;
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(238, 243, 240, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .brand { font-weight: 700; text-decoration: none; color: var(--ink); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    nav ul a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 88px 0 72px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: center; }
+    .hello { color: var(--accent); font-weight: 500; margin-bottom: 8px; }
+    h1 {
+      font-family: "Noto Serif Thai", serif;
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.25;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .lead { color: var(--muted); font-size: 19px; max-width: 34em; margin-bottom: 28px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 22px; border-radius: 8px;
+      font-weight: 500; text-decoration: none; font-size: 16px;
+      border: 1.5px solid var(--accent);
+    }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #255a41; }
+    .btn.ghost { color: var(--accent); }
+    .btn.ghost:hover { background: var(--accent-soft); }
+    .avatar {
+      width: 220px; height: 220px; border-radius: 50%;
+      background: var(--accent-soft);
+      border: 6px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--line);
+      display: grid; place-items: center;
+      font-family: "Noto Serif Thai", serif;
+      font-size: 72px; color: var(--accent);
+      overflow: hidden;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    section.block { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: "Noto Serif Thai", serif;
+      font-size: 28px; font-weight: 600; margin-bottom: 24px;
+    }
+    .about p + p { margin-top: 14px; }
+    .facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px;
+    }
+    .fact { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+    .fact .k { font-size: 14px; color: var(--muted); }
+    .fact .v { font-weight: 700; font-size: 18px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      background: var(--paper); border: 1px solid var(--line);
+      padding: 6px 14px; border-radius: 999px; font-size: 15px;
+    }
+    .sub { font-weight: 700; margin: 26px 0 12px; }
+    .sub:first-of-type { margin-top: 0; }
+
+    .timeline { list-style: none; border-left: 2px solid var(--line); padding-left: 24px; }
+    .timeline li { position: relative; padding-bottom: 28px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -31px; top: 8px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+    }
+    .timeline .when { font-size: 14px; color: var(--muted); }
+    .timeline .what { font-weight: 700; }
+
+    .contact { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 36px; }
+    .contact p { color: var(--muted); margin-bottom: 20px; }
+    .contact ul { list-style: none; display: grid; gap: 10px; }
+    .contact li span { display: inline-block; width: 90px; color: var(--muted); }
+
+    footer { padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
+
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+      .hero { padding: 48px 0; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .avatar { width: 150px; height: 150px; font-size: 52px; order: -1; }
+      .facts { grid-template-columns: 1fr; }
+      .contact { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">ชื่อเล่นของคุณ</a>
+      <ul>
+        <li><a href="#about">เกี่ยวกับฉัน</a></li>
+        <li><a href="#skills">ทักษะ</a></li>
+        <li><a href="#education">การศึกษา</a></li>
+        <li><a href="#contact">ติดต่อ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="hello">สวัสดีครับ/ค่ะ 👋</p>
+        <h1>ชื่อ นามสกุล</h1>
+        <p class="lead">
+          นักศึกษาปี 3 สาขา[ชื่อสาขา] [ชื่อมหาวิทยาลัย]
+          สนใจด้านปัญญาประดิษฐ์และการพัฒนาซอฟต์แวร์ ชอบเรียนรู้สิ่งใหม่และลงมือทำจริง
+        </p>
+        <div class="btns">
+          <a class="btn primary" href="#contact">ติดต่อฉัน</a>
+          <a class="btn ghost" href="#about">อ่านเพิ่มเติม</a>
+        </div>
+      </div>
+      <!-- เปลี่ยนตัวอักษรเป็นรูปของคุณ: <img src="me.jpg" alt="รูปของฉัน" /> -->
+      <div class="avatar">ก</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block about" id="about">
+      <div class="wrap">
+        <h2>เกี่ยวกับฉัน</h2>
+        <p>
+          ผม/ฉันชื่อ [ชื่อ] ชื่อเล่น [ชื่อเล่น] อายุ [อายุ] ปี เกิดและเติบโตที่จังหวัด[จังหวัด]
+          ปัจจุบันกำลังศึกษาอยู่ชั้นปีที่ 3 และกำลังเรียนวิชา AI ในเทอมนี้
+        </p>
+        <p>
+          ในเวลาว่างชอบ[งานอดิเรก เช่น อ่านหนังสือ เล่นเกม ถ่ายรูป]
+          เป้าหมายในอนาคตคืออยากเป็น[อาชีพที่ฝัน] และนำความรู้ไปสร้างสิ่งที่มีประโยชน์ต่อผู้คน
+        </p>
+
+        <div class="facts">
+          <div class="fact"><div class="k">ชื่อเล่น</div><div class="v">[ชื่อเล่น]</div></div>
+          <div class="fact"><div class="k">บ้านเกิด</div><div class="v">[จังหวัด]</div></div>
+          <div class="fact"><div class="k">งานอดิเรก</div><div class="v">[งานอดิเรก]</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills">
+      <div class="wrap">
+        <h2>ทักษะและความสนใจ</h2>
+        <p class="sub">ภาษาโปรแกรมและเครื่องมือ</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Git</span>
+          <span class="tag">SQL</span>
+        </div>
+        <p class="sub">สิ่งที่สนใจ</p>
+        <div class="tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">การพัฒนาเว็บไซต์</span>
+          <span class="tag">การออกแบบ UI</span>
+          <span class="tag">การพัฒนาเกม</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="education">
+      <div class="wrap">
+        <h2>การศึกษา</h2>
+        <ul class="timeline">
+          <li>
+            <div class="when">ปัจจุบัน · ชั้นปีที่ 3</div>
+            <div class="what">ปริญญาตรี สาขา[ชื่อสาขา]</div>
+            <div>[ชื่อมหาวิทยาลัย]</div>
+          </li>
+          <li>
+            <div class="when">[ปีที่จบ]</div>
+            <div class="what">มัธยมศึกษาตอนปลาย แผนการเรียน[วิทย์-คณิต]</div>
+            <div>[ชื่อโรงเรียน]</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" id="contact">
+      <div class="wrap">
+        <h2>ติดต่อ</h2>
+        <div class="contact">
+          <p>ยินดีที่ได้รู้จัก หากต้องการพูดคุยหรือทำงานร่วมกัน ติดต่อได้ช่องทางด้านล่างเลย</p>
+          <ul>
+            <li><span>อีเมล</span> <a href="mailto:you@example.com">you@example.com</a></li>
+            <li><span>GitHub</span> <a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></li>
+            <li><span>Facebook</span> <a href="#" target="_blank" rel="noopener">[ชื่อเฟซบุ๊ก]</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> ชื่อ นามสกุล · ขอบคุณที่แวะมาทำความรู้จัก</div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear() + 543;
+  </script>
+</body>
+</html>
